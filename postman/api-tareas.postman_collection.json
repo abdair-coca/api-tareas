@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "api-tareas",
+    "_postman_id": "a1b2c3d4-0010-4a10-9f10-apitareasgl10",
+    "description": "Colección GL10 · INF560 Desarrollo Web Backend · CRUD RESTful del recurso Tarea (Laravel 13 + PostgreSQL).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": null,
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "event": [],
+  "item": [
+    {
+      "name": "Crear tarea (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "titulo", "value": "Preparar laboratorio", "type": "text" },
+            { "key": "descripcion", "value": "Guia 10 API REST", "type": "text" },
+            { "key": "vence_el", "value": "2026-07-01", "type": "text" }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/tareas",
+          "host": ["{{base_url}}"],
+          "path": ["api", "tareas"]
+        },
+        "description": "Crea una tarea. Debe responder 201 con el recurso."
+      }
+    },
+    {
+      "name": "Listar tareas (200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tareas",
+          "host": ["{{base_url}}"],
+          "path": ["api", "tareas"]
+        },
+        "description": "Lista paginada (10 por página)."
+      }
+    },
+    {
+      "name": "Ver tarea (200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tareas/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "tareas", "1"]
+        }
+      }
+    },
+    {
+      "name": "Ver tarea inexistente (404)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tareas/999",
+          "host": ["{{base_url}}"],
+          "path": ["api", "tareas", "999"]
+        },
+        "description": "Recurso inexistente. Debe responder 404."
+      }
+    },
+    {
+      "name": "Crear sin titulo (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "descripcion", "value": "sin titulo", "type": "text" }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/tareas",
+          "host": ["{{base_url}}"],
+          "path": ["api", "tareas"]
+        },
+        "description": "Validación fallida. Debe responder 422 con errors."
+      }
+    },
+    {
+      "name": "Actualizar tarea (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "titulo", "value": "Tarea actualizada", "type": "text" },
+            { "key": "completada", "value": "1", "type": "text" }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/tareas/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "tareas", "1"]
+        }
+      }
+    },
+    {
+      "name": "Eliminar tarea (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tareas/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "tareas", "1"]
+        },
+        "description": "Elimina la tarea. Debe responder 204 sin cuerpo."
+      }
+    }
+  ]
+}
